@@ -2,7 +2,7 @@
 
 # Mr. Li’s Mac Toolbox
 
-[简体中文](README.md) · [English User Guide](Manuals/User-Guide-en.pdf) · [中文使用说明](Manuals/User-Guide-zh-Hans.pdf) · [MIT](LICENSE)
+[Download DMG](https://github.com/lbh1761745734-ui/MrLiMacToolbox/releases/latest/download/MrLiMacToolbox.dmg) · [简体中文](README.md) · [English User Guide](Manuals/User-Guide-en.pdf) · [中文使用说明](Manuals/User-Guide-zh-Hans.pdf) · [MIT](LICENSE)
 
 Keep a build or video export running with your MacBook closed. Click the owl in the menu bar to check the timer and fan speeds, find large files, or change the volume of one app.
 
@@ -16,7 +16,7 @@ This build is ad hoc signed and has no Apple notarization. If you see a warning,
 
 1. Choose a duration in **Lid Mode**, turn it on and review the permission prompt. You can approve just this session. Password-free access lets other programs in the same account prevent and restore sleep too.
 2. Wait for the app to confirm that you can close the lid. The screen dims when you close it. Opening it restores brightness. Keep your Mac on a hard, well-ventilated surface. Turn the mode off before putting your Mac in a bag.
-3. For **Fan Control**, first quit other fan apps after restoring automatic control. Speed changes require separate approval and supported dual-fan M1 Pro or M1 Max hardware. Use **Test Fans** first. Manual adjustments end after 30 minutes or on quit.
+3. For **Fan Control**, check [hardware compatibility](docs/Engine.md#fan-control-compatibility) first. Restore automatic control and quit other fan apps. Speed changes require separate approval. Use **Test Fans** first. Manual adjustments end after 30 minutes or on quit.
 4. Select the globe near the bottom of the sidebar to change language. The app initially follows macOS. **About & Contact** includes the English and Chinese guides, update settings and contact details. Closing a window leaves the app running in the menu bar.
 
 ## Updates and removal

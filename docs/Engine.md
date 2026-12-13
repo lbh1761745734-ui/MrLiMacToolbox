@@ -10,7 +10,15 @@
 
 ## 风扇调速
 
-支持双风扇 M1 Pro 和 M1 Max。风扇控制使用未公开的硬件接口，请先退出其他调速软件。检测到另一款调速软件、无法辨认风扇挡位或温度异常时，工具箱不会启动调速。
+本版仅对双风扇 M1 Pro 和 M1 Max 开放手动调速。这个限制只针对调速。其他机型仍可使用工具箱，能否显示转速取决于硬件和系统提供的读数。
+
+### Fan control compatibility
+
+Manual fan control is currently available only on supported dual-fan M1 Pro and M1 Max Macs. This restriction applies only to changing fan speeds. Other Apple silicon Macs can use the toolbox and display fan speeds when sensor readings are available.
+
+### 调速前的准备
+
+风扇控制使用未公开的硬件接口，请先退出其他调速软件。检测到另一款调速软件、无法辨认风扇挡位或温度异常时，工具箱不会启动调速。
 
 1. 遇到「挡位不一致」时，先点「恢复自动」。两台都显示自动后再继续。首次使用需在系统窗口授权。日常使用同一组件不重复询问密码。更换调速组件或撤销权限后需要重新授权。
 2. 点「试转」让两台短暂升到每分钟 2,800 转。约 12 秒后会恢复自动。连续三个样本的实际转速都接近目标、目标读数一致、停止后两台都恢复自动才会显示通过。温度高或风扇正在高速散热时暂不试转。

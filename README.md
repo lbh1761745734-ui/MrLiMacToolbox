@@ -1,10 +1,16 @@
 ![你睡吧，我值夜班。](宣传素材/Poster-zh-Hans.png)
 
-# 李先生Mac工具箱
+# 李先生Mac工具箱 · Mr. Li’s Mac Toolbox
 
-[English](README.en.md) · [中文使用说明](Manuals/User-Guide-zh-Hans.pdf) · [English User Guide](Manuals/User-Guide-en.pdf) · [MIT](LICENSE)
+[下载 DMG · Download](https://github.com/lbh1761745734-ui/MrLiMacToolbox/releases/latest/download/MrLiMacToolbox.dmg) · [English README](README.en.md) · [中文说明书](Manuals/User-Guide-zh-Hans.pdf) · [English User Guide](Manuals/User-Guide-en.pdf) · [MIT](LICENSE)
 
-给 Apple 芯片 Mac 用的菜单栏工具，支持 macOS 14 及以上系统。用它可以让合上的电脑继续导出视频、编译代码，也能找到占空间的文件，单独调整应用音量。
+视频还在导出，代码还在编译，想合上 MacBook？点菜单栏里的猫头鹰，选好时长，打开「合盖工作」。平时还能用它找大文件、单独调每个应用的音量、看电池和风扇转速。
+
+**适用范围**　搭载 Apple 芯片的 Mac，macOS 14 及以上。支持 19 种语言。合盖工作适用于 MacBook，风扇调速取决于机型。
+
+Keep a video export or a build running with your MacBook closed. Click the owl in the menu bar, set a timer and turn on Lid Mode. You can also find large files, adjust the volume of individual apps and check battery health and fan speeds.
+
+**Requirements**　Apple silicon Mac with macOS 14 or later. Available in 19 languages. Lid Mode requires a MacBook. Fan control depends on your hardware.
 
 ## 安装和更新
 
@@ -20,7 +26,7 @@
 ## 常用操作
 
 - **合盖工作**　选时长，打开开关。看到「已开启，可以合盖」再合上电脑，开盖会恢复亮度。低电量保护可单独开关。关掉窗口后工具箱仍在菜单栏运行。装包前要先关闭合盖工作，确认恢复正常睡眠。使用时请把电脑放在通风的硬质桌面上。
-- **风扇调速**　若有其他风扇软件，先交回系统并退出。点「试转」可检查两台风扇的转速和恢复情况，约 12 秒后会交回系统。遇到「挡位不一致」时，先点「恢复自动」。首次由系统询问管理员密码。授权成功后，使用同一组件不需要重复输入。手动调速最长 30 分钟，随时可恢复自动。仅在适配的双风扇 M1 Pro / Max 上提供调速。详见[硬件与授权](docs/Engine.md)。
+- **风扇调速**　先看[支持调速的机型](docs/Engine.md#风扇调速)。若有其他风扇软件，先交回系统并退出。点「试转」可检查两台风扇的转速和恢复情况，约 12 秒后会交回系统。遇到「挡位不一致」时，先点「恢复自动」。首次由系统询问管理员密码。授权成功后，使用同一组件不需要重复输入。手动调速最长 30 分钟，随时可恢复自动。
 - **查找文件**　点首页「查找文件」。输入文件名或一部分名字，点「搜索全盘」。留空按大小查，默认至少 500 MB。查找范围包括有权访问的内置磁盘，不含外接盘和网络盘。结果会显示总数和最符合条件的前 300 个文件，遇到权限限制会说明。不会自动删除文件。
 - **日常工具**　点「鼠标与声音」可调整滚轮、清洁键盘、静音麦克风、管理桌面和输入法。要调单个应用的音量，先让它播放声音。剪贴板记录默认关闭，打开后才开始记录，退出即清空。
 - **开发工具**　可接入 Codex 和 Claude Code 命令行提醒。用「项目启动器」一起打开编辑器、终端和本地网页。
