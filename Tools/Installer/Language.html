@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Install · Mr. Li’s Mac Toolbox</title>
+<style>
+* { box-sizing:border-box }
+:root { font: 17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; color:#173e40; background:#06262b; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; padding:clamp(10px,4vw,46px); background:radial-gradient(ellipse at top,#165559,transparent 72%),repeating-linear-gradient(120deg,transparent 0 4px,#092f34 4px 5px); }
+main { width:min(100%,800px); min-width:0; border-radius:21px; box-shadow:0 18px 48px #0007,0 0 0 4px #0e2b2b,0 0 0 5px #987544; background:linear-gradient(108deg,#fff8e7,#f5e3bf); overflow:hidden }
+header { background:linear-gradient(118deg,#125358,#062d34); color:#fff1cf; border-bottom:4px solid #ce9043; padding:1.15rem clamp(1rem,4.8vw,2.5rem) .6rem; position:relative; isolation:isolate; overflow:hidden }
+header::before { content:""; position:absolute; width:250px; aspect-ratio:1; inset-inline-end:0; bottom:-50px; background:repeating-conic-gradient(#ecb86477 0deg 1deg,transparent 1deg 6deg); -webkit-mask:radial-gradient(circle,transparent 0 51%,#000 51% 52%,transparent 52% 56%,#000 56% 66%,transparent 66%); opacity:.55; z-index:-1 }
+nav, .cover, label, footer { display:flex; align-items:center; justify-content:space-between; gap:.8rem }
+nav { flex-wrap:wrap; position:relative; z-index:1 }
+.wordmark { font:bold .76rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.14em; color:#f4bc64; direction:ltr }
+label { gap:.45rem; border:1px solid #edb96585; border-radius:.55rem; padding-inline:.65rem .35rem; color:#ffd298; background:#092f34 }
+select { color:inherit; background:#092f34; font-weight:600; font-family:inherit; font-size:.86rem; height:2.25rem; border:none; cursor:pointer; max-width:100% }
+label:focus-within, a:focus-visible { outline:3px solid #dd773c; outline-offset:3px }
+svg { flex:none; width:1.1rem; height:1.1rem; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+.cover { padding-top:.75rem; gap:.5rem; position:relative }
+.cover img { flex:none; width:24%; max-width:170px; height:auto; filter:drop-shadow(0 6px 3px #0004) }
+h1, h2, p { margin:0 }
+h1 { font-size:clamp(1.4rem,4vw,2.2rem); line-height:1.15; letter-spacing:-.025em; text-wrap:balance; overflow-wrap:anywhere }
+#requirements { font-size:.87rem; color:#c2e5d9; margin-top:.65rem; text-wrap:balance }
+section { padding:.3rem clamp(1rem,4.8vw,2.5rem) }
+.step { display:grid; grid-template-columns:2.55rem 1fr; gap:1.15rem; align-items:center; padding:1.2rem 0; position:relative }
+.step + .step { border-top:1px solid #bf8d565e; box-shadow:inset 0 1px #fff7 }
+.step span { height:2.55rem; display:grid; place-items:center; color:#ffe3ab; background:linear-gradient(130deg,#175253,#0c343a); border:2px solid #c99952; border-radius:50%; font:700 1.2rem ui-monospace,Menlo,monospace; box-shadow:0 1px 0 #fff,0 2px 4px #481f082a,inset 0 0 0 2px #123535 }
+.step h2 { font-size:1.14rem; line-height:1.3; margin-bottom:.25rem; color:#173b3e; overflow-wrap:anywhere }
+.step p { font-size:.96rem; color:#3f5150; text-wrap:pretty; overflow-wrap:anywhere }
+footer { border-top:1px solid #c99045; background:#ead1a4; padding:1rem clamp(1rem,4.8vw,2.5rem); flex-wrap:wrap; font-size:.86rem; line-height:1.7; row-gap:.25rem }
+footer div { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
+footer a { color:#743719; text-decoration:underline; text-underline-offset:3px; font-weight:650; padding-block:.2rem }
+[dir="rtl"] h1 { letter-spacing:normal }
+@media(max-width:560px) {
+ :root { font-size:15px } .wordmark { font-size:.67rem; letter-spacing:.05em }
+ .cover { padding-block:1.3rem .8rem } .step { gap:.8rem; align-items:start }
+ .step h2 { margin-top:.25rem } .cover img { width:25% }
+}
+@media(max-width:370px) { nav { justify-content:center } .cover img { display:none } }
+@media print { body { padding:0; background:white } main { box-shadow:none } label { display:none } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <nav>
+    <span class="wordmark" lang="en">MR. LI’S &nbsp; / &nbsp; MAC</span>
+    <label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M3 8h18M3 16h18"/></svg>
+      <select id="language" dir="ltr" aria-label="Language"></select>
+    </label>
+  </nav>
+  <div class="cover">
+    <div>
+      <h1 id="name">Mr. Li’s Mac Toolbox</h1>
+      <p id="requirements">Apple silicon · macOS 14 or later</p>
+    </div>
+    <img src="./%E6%9D%8E%E5%85%88%E7%94%9FMac%E5%B7%A5%E5%85%B7%E7%AE%B1.app/Contents/Resources/Owl.png" onerror="this.hidden=true" alt="">
+  </div>
+</header>
+<section aria-live="polite">
+  <div class="step"><span aria-hidden="true">1</span><div><h2 id="install">Install</h2><p id="drag">In the disk image, drag the owl app to the Applications folder.</p></div></div>
+  <div class="step"><span aria-hidden="true">2</span><div><h2 id="launch">Open the app</h2><p id="open">Open Toolbox from Applications, then eject the disk image.</p></div></div>
+  <div class="step"><span aria-hidden="true">3</span><div><h2 id="change">Choose your language</h2><p id="globe">Click the globe at the bottom left of Toolbox. Open About &amp; Contact for the Chinese or English guide.</p></div></div>
+</section>
+<footer>
+  <div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+    <strong id="guides">User guide</strong>
+  </div>
+  <div dir="ltr">
+    <a lang="zh-Hans" href="./%E6%9D%8E%E5%85%88%E7%94%9FMac%E5%B7%A5%E5%85%B7%E7%AE%B1.app/Contents/Resources/User-Guide-zh-Hans.pdf">简体中文 · PDF</a>
+    <span aria-hidden="true">/</span>
+    <a lang="en" href="./%E6%9D%8E%E5%85%88%E7%94%9FMac%E5%B7%A5%E5%85%B7%E7%AE%B1.app/Contents/Resources/User-Guide-en.pdf">English · PDF</a>
+  </div>
+</footer>
+</main>
+<script>
+"use strict";
+const languages = {
+"zh-Hans":["简体中文","语言","李先生Mac工具箱","Apple 芯片 · macOS 14 或更高版本","安装","回到安装窗口，把猫头鹰图标拖进「应用程序」。","打开工具箱","从「应用程序」打开工具箱，然后弹出安装盘。","选择语言","点工具箱左下角的地球图标切换语言。中英文说明书在「关于与联系」里。","使用说明"],
+"zh-Hant":["繁體中文","語言","李先生Mac工具箱","Apple 晶片 · macOS 14 或以上版本","安裝","回到安裝視窗，把貓頭鷹圖示拖進「應用程式」。","打開工具箱","從「應用程式」打開工具箱，然後退出安裝磁碟。","選擇語言","按一下工具箱左下角的地球圖示來切換語言。中英文說明書在「關於與聯絡」裡。","使用說明"],
+"en":["English","Language","Mr. Li’s Mac Toolbox","Apple silicon · macOS 14 or later","Install","In the disk image, drag the owl app to the Applications folder.","Open the app","Open Toolbox from Applications, then eject the disk image.","Choose your language","Click the globe at the bottom left of Toolbox. Open About & Contact for the Chinese or English guide.","User guide"],
+"ja":["日本語","言語","李さんのMacツール箱","Appleシリコン · macOS 14以降","インストール","インストール画面に戻り、フクロウのアイコンを「アプリケーション」にドラッグします。","アプリを開く","「アプリケーション」からツール箱を開き、ディスクイメージを取り出します。","言語を選ぶ","左下の地球儀で言語を変更できます。「情報と連絡先」から中国語または英語のガイドを開けます。","使い方"],
+"ko":["한국어","언어","리 선생님의 Mac 도구함","Apple Silicon · macOS 14 이상","설치하기","설치 창에서 부엉이 아이콘을 응용 프로그램 폴더로 드래그하세요.","앱 열기","응용 프로그램에서 도구함을 열고 디스크 이미지를 추출하세요.","언어 선택","도구함 왼쪽 아래의 지구본을 클릭하세요. 정보 및 연락처에서 중국어 또는 영어 설명서를 열 수 있습니다.","사용 설명서"],
+"es":["Español","Idioma","Mr. Li’s Mac Toolbox","Chip de Apple · macOS 14 o posterior","Instala la app","En la imagen de disco, arrastra el búho a la carpeta Aplicaciones.","Abre la app","Abre Toolbox desde Aplicaciones y expulsa la imagen de disco.","Elige tu idioma","Pulsa el globo de la esquina inferior izquierda. En «Info y contacto» encontrarás la guía en chino o inglés.","Guía de uso"],
+"fr":["Français","Langue","Mr. Li’s Mac Toolbox","Puce Apple · macOS 14 ou ultérieur","Installer","Dans l’image disque, faites glisser le hibou vers le dossier Applications.","Ouvrir l’app","Ouvrez Toolbox depuis Applications, puis éjectez l’image disque.","Choisir la langue","Cliquez sur le globe en bas à gauche. Le guide en chinois ou en anglais se trouve dans « Infos et contact ».","Guide d’utilisation"],
+"de":["Deutsch","Sprache","Mr. Li’s Mac Toolbox","Apple-Chip · macOS 14 oder neuer","Installieren","Ziehe die Eule im Installationsfenster in den Ordner „Programme“.","App öffnen","Öffne Toolbox unter „Programme“ und wirf das Installationsvolume aus.","Sprache wählen","Klicke unten links auf die Weltkugel. Unter „Info & Kontakt“ findest du die Anleitung auf Chinesisch oder Englisch.","Anleitung"],
+"it":["Italiano","Lingua","Mr. Li’s Mac Toolbox","Chip Apple · macOS 14 o successivo","Installa","Nella finestra di installazione, trascina il gufo nella cartella Applicazioni.","Apri l’app","Apri Toolbox da Applicazioni, poi espelli l’immagine disco.","Scegli la lingua","Fai clic sul globo in basso a sinistra. La guida in cinese o inglese si trova in «Info e contatti».","Guida"],
+"pt-BR":["Português (Brasil)","Idioma","Mr. Li’s Mac Toolbox","Chip da Apple · macOS 14 ou posterior","Instale o app","Na janela de instalação, arraste a coruja para a pasta Aplicativos.","Abra o app","Abra o Toolbox em Aplicativos e ejete a imagem de disco.","Escolha o idioma","Clique no globo no canto inferior esquerdo. O guia em chinês ou inglês está em “Sobre e contato”.","Guia de uso"],
+"ru":["Русский","Язык","Mr. Li’s Mac Toolbox","Чип Apple · macOS 14 или новее","Установите приложение","В окне установщика перетащите сову в папку «Программы».","Откройте приложение","Запустите Toolbox из папки «Программы», затем извлеките образ диска.","Выберите язык","Нажмите на глобус внизу слева. В разделе «О программе» доступно руководство на китайском или английском языке.","Руководство"],
+"ar":["العربية","اللغة","Mr. Li’s Mac Toolbox","شريحة Apple · نظام macOS 14 أو أحدث","تثبيت التطبيق","في نافذة التثبيت، اسحب أيقونة البومة إلى مجلد التطبيقات.","فتح التطبيق","افتح Toolbox من مجلد التطبيقات ثم أخرج صورة القرص.","اختيار اللغة","انقر على رمز الكرة الأرضية أسفل الشريط الجانبي لتغيير اللغة. تجد الدليل بالصينية أو الإنجليزية في «حول وتواصل».","دليل الاستخدام"],
+"hi":["हिन्दी","भाषा","Mr. Li’s Mac Toolbox","Apple सिलिकॉन · macOS 14 या बाद का संस्करण","ऐप इंस्टॉल करें","इंस्टॉलर विंडो में उल्लू के आइकन को Applications फ़ोल्डर में खींचें।","ऐप खोलें","Applications से Toolbox खोलें और डिस्क इमेज को इजेक्ट करें।","भाषा चुनें","नीचे बाईं ओर ग्लोब पर क्लिक करें। चीनी या अंग्रेज़ी में गाइड के लिए “परिचय और संपर्क” खोलें।","उपयोग गाइड"],
+"id":["Bahasa Indonesia","Bahasa","Mr. Li’s Mac Toolbox","Chip Apple · macOS 14 atau lebih baru","Instal aplikasi","Di jendela instalasi, seret ikon burung hantu ke folder Aplikasi.","Buka aplikasi","Buka Toolbox dari Aplikasi, lalu keluarkan disk image.","Pilih bahasa","Klik ikon bola dunia di kiri bawah. Panduan bahasa Mandarin atau Inggris tersedia di “Info & kontak”.","Panduan"],
+"tr":["Türkçe","Dil","Mr. Li’s Mac Toolbox","Apple çip · macOS 14 veya daha yenisi","Yükleyin","Yükleme penceresindeki baykuş simgesini Uygulamalar klasörüne sürükleyin.","Uygulamayı açın","Toolbox’ı Uygulamalar’dan açıp disk görüntüsünü çıkarın.","Dilinizi seçin","Sol alttaki dünya simgesine tıklayın. Çince veya İngilizce kılavuzu “Bilgi ve iletişim” altında bulabilirsiniz.","Kılavuz"],
+"vi":["Tiếng Việt","Ngôn ngữ","Mr. Li’s Mac Toolbox","Chip Apple · macOS 14 trở lên","Cài đặt","Trong cửa sổ cài đặt, kéo biểu tượng con cú vào thư mục Ứng dụng.","Mở ứng dụng","Mở Toolbox từ Ứng dụng rồi đẩy ảnh đĩa ra.","Chọn ngôn ngữ","Bấm vào quả địa cầu ở góc dưới bên trái. Mục “Thông tin & liên hệ” có hướng dẫn bằng tiếng Trung hoặc tiếng Anh.","Hướng dẫn"],
+"th":["ไทย","ภาษา","Mr. Li’s Mac Toolbox","ชิป Apple · macOS 14 ขึ้นไป","ติดตั้งแอป","ลากไอคอนนกฮูกในหน้าต่างติดตั้งไปยังโฟลเดอร์แอปพลิเคชัน","เปิดแอป","เปิด Toolbox จากแอปพลิเคชัน แล้วนำดิสก์อิมเมจออก","เลือกภาษา","คลิกรูปโลกด้านล่างซ้าย เปิด “ข้อมูลและติดต่อ” เพื่อดูคู่มือภาษาจีนหรือภาษาอังกฤษ","คู่มือ"],
+"nl":["Nederlands","Taal","Mr. Li’s Mac Toolbox","Apple silicon · macOS 14 of nieuwer","Installeer de app","Sleep de uil in het installatievenster naar de map Apps.","Open de app","Open Toolbox vanuit Apps en verwijder de schijfkopie uit de navigatiekolom.","Kies je taal","Klik linksonder op de wereldbol. Onder ‘Info en contact’ staat de handleiding in het Chinees of Engels.","Handleiding"],
+"pl":["Polski","Język","Mr. Li’s Mac Toolbox","Układ Apple · macOS 14 lub nowszy","Zainstaluj","W oknie instalacji przeciągnij sowę do folderu Aplikacje.","Otwórz aplikację","Otwórz Toolbox z folderu Aplikacje, a następnie wysuń obraz dysku.","Wybierz język","Kliknij globus w lewym dolnym rogu. W sekcji „Informacje i kontakt” znajdziesz instrukcję po chińsku lub angielsku.","Instrukcja"]
+};
+const ids = ["name","requirements","install","drag","launch","open","change","globe","guides"];
+const chooser = document.getElementById("language");
+for (const [key, text] of Object.entries(languages)) {
+  const option = document.createElement("option");
+  option.value = key;
+  option.lang = key;
+  option.textContent = text[0];
+  chooser.append(option);
+}
+function preferred(list) {
+  for (const tag of list) {
+    const code = tag.toLowerCase().replaceAll("_", "-").split("-");
+    if (code[0] === "zh") {
+      if (code.includes("hans")) return "zh-Hans";
+      return code.some(s => ["hant","tw","hk","mo"].includes(s)) ? "zh-Hant" : "zh-Hans";
+    }
+    const match = Object.keys(languages).find(key => key.split("-")[0] === code[0]);
+    if (match) return match;
+  }
+  return "en";
+}
+function apply(code) {
+  const text = languages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+  chooser.value = code;
+  chooser.setAttribute("aria-label", text[1]);
+  document.title = text[4] + " · " + text[2];
+  ids.forEach((id, i) => { document.getElementById(id).textContent = text[i+2]; });
+}
+chooser.addEventListener("change", () => apply(chooser.value));
+apply(preferred(navigator.languages || [navigator.language]));
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "李さんのMacツール箱";
+"CFBundleName" = "李さんのMacツール箱";
+"NSDesktopFolderUsageDescription" = "検索用にファイル名、場所、サイズを読み取ります。";
+"NSDocumentsFolderUsageDescription" = "検索用にファイル名、場所、サイズを読み取ります。";
+"NSDownloadsFolderUsageDescription" = "検索用にファイル名、場所、サイズを読み取ります。";
+"NSAudioCaptureUsageDescription" = "音量調整中のみ選択したアプリの音声をMac上で処理します。録音や保存はしません。";

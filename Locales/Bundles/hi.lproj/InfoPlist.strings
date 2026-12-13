@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Mr. Li’s Mac Toolbox";
+"CFBundleName" = "Mr. Li’s Mac Toolbox";
+"NSDesktopFolderUsageDescription" = "खोज के लिए फ़ाइलों के नाम, स्थान और आकार पढ़ें।";
+"NSDocumentsFolderUsageDescription" = "खोज के लिए फ़ाइलों के नाम, स्थान और आकार पढ़ें।";
+"NSDownloadsFolderUsageDescription" = "खोज के लिए फ़ाइलों के नाम, स्थान और आकार पढ़ें।";
+"NSAudioCaptureUsageDescription" = "ऐप की ध्वनि इसी Mac पर बदली जाती है। कोई रिकॉर्डिंग नहीं।";

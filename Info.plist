@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>李先生Mac工具箱</string>
+	<key>CFBundleExecutable</key>
+	<string>Toolbox</string>
+	<key>CFBundleIconFile</key>
+	<string>Lid.icns</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.lixiansheng.MacToolbox</string>
+	<key>CFBundleName</key>
+	<string>李先生Mac工具箱</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>5.0</string>
+	<key>CFBundleVersion</key>
+	<string>50</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>仅在你启用应用音量调节时，本机实时处理指定应用的声音，不录制或保存音频。</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>查找文件时读取文件名、位置和大小。</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>查找文件时读取文件名、位置和大小。</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>查找文件时读取文件名、位置和大小。</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://github.com/lbh1761745734-ui/MrLiMacToolbox/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>lGpRH0VFKj6NaOXk6Moy5TnvZSasL/HwLS1vZSe7sT4=</string>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+	<key>SUSendProfileInfo</key>
+	<false/>
+	<key>SUSignedFeedFailureExpirationInterval</key>
+	<integer>0</integer>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+</dict>
+</plist>

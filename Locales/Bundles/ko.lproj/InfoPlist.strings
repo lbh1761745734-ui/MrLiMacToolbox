@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "리 선생님의 Mac 도구함";
+"CFBundleName" = "리 선생님의 Mac 도구함";
+"NSDesktopFolderUsageDescription" = "파일 검색에 이름, 위치, 크기를 사용합니다.";
+"NSDocumentsFolderUsageDescription" = "파일 검색에 이름, 위치, 크기를 사용합니다.";
+"NSDownloadsFolderUsageDescription" = "파일 검색에 이름, 위치, 크기를 사용합니다.";
+"NSAudioCaptureUsageDescription" = "음량 조절 시 선택한 앱의 소리를 Mac에서 처리합니다. 녹음하거나 저장하지 않습니다.";

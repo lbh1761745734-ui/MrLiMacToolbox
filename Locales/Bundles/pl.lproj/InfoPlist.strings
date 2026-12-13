@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Mr. Li’s Mac Toolbox";
+"CFBundleName" = "Mr. Li’s Mac Toolbox";
+"NSDesktopFolderUsageDescription" = "Wyszukiwanie używa nazw, lokalizacji i rozmiarów plików.";
+"NSDocumentsFolderUsageDescription" = "Wyszukiwanie używa nazw, lokalizacji i rozmiarów plików.";
+"NSDownloadsFolderUsageDescription" = "Wyszukiwanie używa nazw, lokalizacji i rozmiarów plików.";
+"NSAudioCaptureUsageDescription" = "Głośność aplikacji przetwarza dźwięk lokalnie, bez nagrywania ani zapisu.";

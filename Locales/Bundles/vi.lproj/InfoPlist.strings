@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "Mr. Li’s Mac Toolbox";
+"CFBundleName" = "Mr. Li’s Mac Toolbox";
+"NSDesktopFolderUsageDescription" = "Tìm theo tên, vị trí và kích thước tệp.";
+"NSDocumentsFolderUsageDescription" = "Tìm theo tên, vị trí và kích thước tệp.";
+"NSDownloadsFolderUsageDescription" = "Tìm theo tên, vị trí và kích thước tệp.";
+"NSAudioCaptureUsageDescription" = "Âm thanh ứng dụng được xử lý tại máy, không ghi hay lưu.";

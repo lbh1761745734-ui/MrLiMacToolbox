@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "李先生Mac工具箱";
+"CFBundleName" = "李先生Mac工具箱";
+"NSDesktopFolderUsageDescription" = "查詢檔案時讀取檔名、位置和大小。";
+"NSDocumentsFolderUsageDescription" = "查詢檔案時讀取檔名、位置和大小。";
+"NSDownloadsFolderUsageDescription" = "查詢檔案時讀取檔名、位置和大小。";
+"NSAudioCaptureUsageDescription" = "僅在你啟用應用音量調節時，本機實時處理指定應用的聲音，不錄製或儲存音訊。";

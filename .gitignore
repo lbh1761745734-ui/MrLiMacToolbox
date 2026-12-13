@@ -1,0 +1,6 @@
+build/
+Support/
+.DS_Store
+*.xcuserstate
+*.p12
+.env
