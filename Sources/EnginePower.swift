@@ -34,9 +34,7 @@ enum EnginePower {
         return nil
     }
     static func authorization(_ command:String, _ message:String) -> String {
-        let message=applePrompt(message)
-        let code=command.replacingOccurrences(of:"\\",with:"\\\\").replacingOccurrences(of:"\"",with:"\\\"")
-        return "do shell script \""+code+"\" with prompt \""+message+"\" with administrator privileges"
+        SystemPermissions().administratorScript(command, prompt:message)
     }
     static func setLow(_ on:Bool,plugged:Bool) -> Bool {
         let scope=plugged ? "-c":"-b"

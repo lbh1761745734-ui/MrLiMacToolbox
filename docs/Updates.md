@@ -15,7 +15,7 @@ dist=$(bash Tools/Sparkle.sh)
 "$dist/bin/generate_keys" --account "$(plutil -extract CFBundleIdentifier raw -o - Info.plist)"
 ```
 
-1. 每次发布递增 Info.plist 中的 CFBundleVersion，更新 CFBundleShortVersionString。例如 5.0 的构建号为 50，下一版可用 5.1 和 51。
+1. 每次发布递增 Info.plist 中的 CFBundleVersion，更新 CFBundleShortVersionString。5.0.1 使用构建号 51，后续版本的构建号应大于 51。
 2. 执行 bash build.sh release，验证应用，用最终应用制作 MrLiMacToolbox.dmg。如需 Developer ID 签名与公证，必须在生成更新列表之前完成全部签名和装订。
 3. 对最终文件执行下列命令。系统可能询问是否允许 Sparkle 官方工具读取签名密钥。第一个命令会用刚生成的更新列表替换同目录里的 appcast.xml。第二个只用公钥验证，可在没有私钥的机器上运行。
 
@@ -25,7 +25,7 @@ bash Tools/MakeAppcast.sh build/Release/MrLiMacToolbox.dmg
 swift Tools/VerifyAppcast.swift Info.plist build/Release/appcast.xml build/Release/MrLiMacToolbox.dmg
 ```
 
-4. 在 GitHub 创建与版本匹配的 Release 草稿，例如 v5.0。将 MrLiMacToolbox.dmg 和 appcast.xml 原样上传到同一个 Release 后再发布，并将它设为 latest。请勿改名、重新压缩或手改 XML。
+4. 在 GitHub 创建与版本匹配的 Release 草稿，例如 v5.0.1。将 MrLiMacToolbox.dmg 和 appcast.xml 原样上传到同一个 Release 后再发布，并将它设为 latest。请勿改名、重新压缩或手改 XML。
 5. 在已授权发布后，下载 latest 的两个文件，使用同一命令重新验签，再在隔离机器上跑一次旧版升级。
 
 ## 离线回归

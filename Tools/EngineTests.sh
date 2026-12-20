@@ -7,7 +7,7 @@ trap '/bin/rm -rf "$testdir"' EXIT
 build_test() {
     local name="$1"
     shift
-    swiftc Sources/Localization.swift -target arm64-apple-macos14.0 -swift-version 5 "$@" "Tests/$name.swift" -o "$testdir/$name"
+    swiftc Sources/Localization.swift Sources/SystemPermissions.swift -target arm64-apple-macos14.0 -swift-version 5 "$@" "Tests/$name.swift" -o "$testdir/$name"
     "$testdir/$name"
 }
 build_test EngineRead Sources/EngineSensors.swift

@@ -7,7 +7,7 @@ check() {
     swiftc Sources/Localization.swift -swift-version 5 -target arm64-apple-macos14.0 "$@" "Tests/$test.swift" -o "build/$test"
     "build/$test"
 }
-check Checks Sources/{Hardware,Clock,StripLayout,Access}.swift
+check Checks Sources/{SystemPermissions,Hardware,Clock,StripLayout,Access}.swift
 check DiskCheck Sources/Storage.swift
 check LargeFileCheck Sources/LargeFile.swift
 check TrafficCheck Sources/Traffic.swift

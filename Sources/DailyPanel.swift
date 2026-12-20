@@ -80,10 +80,21 @@ private struct DailyScrollPanel:View {
                     BoxButton("恢复","checkmark"){input.endClean()}
                 } else { BoxButton("开始清洁","keyboard"){input.clean()} }
             }
-            if !input.message.isEmpty { BoxNote(input.message) }
-            else { BoxNote("首次使用需允许「辅助功能」。不记录按键，退出后恢复原设置。") }
+            if input.needsPermission {
+                HStack {
+                    BoxNote(input.permissionHelp)
+                    Spacer()
+                    BoxButton("查看权限","lock") { input.openSettings() }
+                }
+            } else if !input.message.isEmpty { BoxNote(input.message) }
+            else if !input.scroll.wheel && !input.scroll.surface && input.remaining == 0 {
+                BoxNote(input.introduction)
+            }
         }
         .modifier(DailyChange(value:input.remaining))
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            input.refreshPermission()
+        }
     }
 }
 

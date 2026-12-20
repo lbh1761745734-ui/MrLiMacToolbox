@@ -20,6 +20,12 @@ import SwiftUI
                 let count=tr("已查 890 个文件，找到 57 个")
                 precondition(count.contains("890") && count.contains("57") && !count.contains("已查"))
                 precondition(!count.contains("{1}"))
+                for name in ["辅助功能","设备控制和数据访问","系统与App保护覆盖"] {
+                    let hint=tr("请在「隐私与安全 → \(name)」中允许工具箱，再试一次。")
+                    precondition(hint.contains(tr(name)) && !hint.contains("{1}") && !hint.contains("请在"))
+                }
+                let skipped=tr("已跳过 42 处没有权限的位置。可以只允许访问需要的文件夹。")
+                precondition(skipped.contains("42") && !skipped.contains("{1}") && !skipped.contains("已跳过"))
             }
             precondition(tr("2026 / Ω") == "2026 / Ω")
             print("PASS",item.id,tr("语言"),tr("检查更新"))

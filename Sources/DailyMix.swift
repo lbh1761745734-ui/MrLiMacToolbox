@@ -169,7 +169,8 @@ final class DailyMix:ObservableObject {
         }
     }
     func attach(_ item:DailyProcess) {
-        guard #available(macOS 14.2,*),routes[item.id]==nil else {return}
+        guard SystemPermissions().supportsAppAudio else {message="系统音频调节需要 macOS 14.2 或更高版本。";return}
+        guard routes[item.id]==nil else {return}
         do {
             guard list.contains(item) else {message="应用已停止播放，请刷新。";return}
             let route=try connect(item)

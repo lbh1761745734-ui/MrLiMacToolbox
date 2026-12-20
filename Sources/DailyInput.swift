@@ -8,27 +8,57 @@ struct DailyScroll {
     static func reverse(_ x:Int64) -> Int64 { x == .min ? .max : -x }
     func apply(_ event: CGEvent) {
         guard flip(continuous:event.getIntegerValueField(.scrollWheelEventIsContinuous) != 0) else { return }
-        for field:CGEventField in [.scrollWheelEventDeltaAxis1,.scrollWheelEventDeltaAxis2,
-                                    .scrollWheelEventPointDeltaAxis1,.scrollWheelEventPointDeltaAxis2] {
-            let delta = event.getIntegerValueField(field)
-            if delta != 0 { event.setIntegerValueField(field,value:Self.reverse(delta)) }
+        // Writing a line delta recalculates the point and fixed deltas in Quartz.
+        // Take all original values first, then restore the exact inverted distances.
+        let y = event.getIntegerValueField(.scrollWheelEventDeltaAxis1)
+        let x = event.getIntegerValueField(.scrollWheelEventDeltaAxis2)
+        let pointY = event.getIntegerValueField(.scrollWheelEventPointDeltaAxis1)
+        let pointX = event.getIntegerValueField(.scrollWheelEventPointDeltaAxis2)
+        let fixedY = event.getDoubleValueField(.scrollWheelEventFixedPtDeltaAxis1)
+        let fixedX = event.getDoubleValueField(.scrollWheelEventFixedPtDeltaAxis2)
+        event.setIntegerValueField(.scrollWheelEventDeltaAxis1,value:Self.reverse(y))
+        event.setIntegerValueField(.scrollWheelEventDeltaAxis2,value:Self.reverse(x))
+        event.setIntegerValueField(.scrollWheelEventPointDeltaAxis1,value:Self.reverse(pointY))
+        event.setIntegerValueField(.scrollWheelEventPointDeltaAxis2,value:Self.reverse(pointX))
+        event.setDoubleValueField(.scrollWheelEventFixedPtDeltaAxis1,value:-fixedY)
+        event.setDoubleValueField(.scrollWheelEventFixedPtDeltaAxis2,value:-fixedX)
+    }
+}
+
+// A filtering event tap needs PostEvent. Starting with 27.3, AX trust alone
+// can also mean the user has picked just one destination application.
+struct InputAccess {
+    var system: () -> SystemPermissions = { SystemPermissions() }
+    var canFilter: () -> Bool = { CGPreflightPostEventAccess() }
+    var requestFilter: () -> Bool = { CGRequestPostEventAccess() }
+    var requestLegacy: () -> Bool = {
+        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String:true] as CFDictionary)
+    }
+    func request() -> Bool {
+        let os = system()
+        if canFilter() { return true }
+        if os.scopedAccess {
+            _ = requestFilter()
+        } else {
+            _ = requestLegacy()
         }
-        for field:CGEventField in [.scrollWheelEventFixedPtDeltaAxis1,.scrollWheelEventFixedPtDeltaAxis2] {
-            let delta = event.getDoubleValueField(field)
-            if delta != 0 { event.setDoubleValueField(field,value:-delta) }
-        }
+        return canFilter()
     }
 }
 
 final class DailyInput: ObservableObject {
     @Published private(set) var scroll = DailyScroll()
     @Published private(set) var message = ""
-    private let requestPermission:()->Bool
-    init(requestPermission:@escaping ()->Bool = {
-        if AXIsProcessTrusted() {return true}
-        return AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String:true] as CFDictionary)
-    }) {
-        self.requestPermission=requestPermission
+    @Published private(set) var needsPermission = false
+    private let access: InputAccess
+    init(access: InputAccess = InputAccess()) { self.access = access }
+    var introduction: String {
+        access.system().inputPane == "辅助功能" ? "首次使用需允许「辅助功能」。不记录按键，退出后恢复原设置。"
+            : "更改滚动方向和暂停键盘需要控制整台 Mac。工具箱不会记录按键。"
+    }
+    var permissionHelp: String { access.system().inputHelp }
+    func openSettings() {
+        if let url = access.system().settings(.input) { NSWorkspace.shared.open(url) }
     }
     private var scrollTap: CFMachPort?
     private var scrollSource: CFRunLoopSource?
@@ -36,7 +66,8 @@ final class DailyInput: ObservableObject {
         var next = scroll
         if let wheel { next.wheel = wheel }
         if let surface { next.surface = surface }
-        if !next.wheel && !next.surface { stopScroll(); message = ""; return }
+        if !next.wheel && !next.surface { stopScroll(); message = ""; needsPermission = false; return }
+        if scrollTap != nil { checkAccess(); guard scrollTap != nil else { return } }
         if scrollTap == nil {
             guard authorized() else { return }
             let bit = CGEventMask(1) << CGEventType.scrollWheel.rawValue
@@ -54,36 +85,43 @@ final class DailyInput: ObservableObject {
                         }
                     }
                     return Unmanaged.passUnretained(event)
-                 },userInfo:Unmanaged.passUnretained(self).toOpaque()) else { unavailable(); return }
+                 },userInfo:Unmanaged.passUnretained(self).toOpaque()) else { unavailable(cleaning:false); return }
             scrollTap = port
             scrollSource = CFMachPortCreateRunLoopSource(nil,port,0)
-            guard let scrollSource else {stopScroll();unavailable();return}
+            guard let scrollSource else {stopScroll();unavailable(cleaning:false);return}
             CFRunLoopAddSource(CFRunLoopGetMain(),scrollSource,.commonModes)
             CGEvent.tapEnable(tap:port,enable:true)
-            guard CGEvent.tapIsEnabled(tap:port) else {stopScroll();unavailable();return}
+            guard CGEvent.tapIsEnabled(tap:port) else {stopScroll();unavailable(cleaning:false);return}
         }
         message = ""
         scroll = next
     }
     private func authorized() -> Bool {
-        if requestPermission() {return true}
-        unavailable()
-        return false
+        needsPermission = !access.request()
+        if needsPermission { message = permissionHelp }
+        return !needsPermission
     }
-    private func unavailable() {
-        message = "请在系统设置的「隐私与安全性 → 辅助功能」里允许工具箱，然后重试。"
+    private func unavailable(cleaning: Bool) {
+        needsPermission = !access.canFilter()
+        message = needsPermission ? permissionHelp : (cleaning ? "无法暂停键盘，请重试。" : "无法更改滚动方向，请重试。")
+    }
+    func refreshPermission() {
+        if needsPermission && access.canFilter() { needsPermission = false; message = "" }
     }
     func checkAccess() {
         // A revoked grant or disabled tap must not leave a switch showing as active.
         guard cleanTap != nil || scrollTap != nil else {return}
-        let granted=AXIsProcessTrusted()
+        let granted = access.canFilter()
+        if needsPermission && granted { needsPermission = false; message = "" }
         if let tap=cleanTap, !granted || !CGEvent.tapIsEnabled(tap:tap) {
             endClean()
-            message="键盘已恢复。请检查「辅助功能」权限。"
+            needsPermission = !granted
+            message="键盘已恢复。"
         }
         if let tap=scrollTap, !granted || !CGEvent.tapIsEnabled(tap:tap) {
             stopScroll()
-            message="滚动方向已恢复。请检查「辅助功能」权限。"
+            needsPermission = !granted
+            message="滚动方向已恢复。"
         }
     }
     private func stopScroll() {
@@ -121,17 +159,17 @@ final class DailyInput: ObservableObject {
                     owner.endClean()
                 }
                 return Unmanaged.passUnretained(event)
-             },userInfo:Unmanaged.passUnretained(self).toOpaque()) else { unavailable(); return }
+             },userInfo:Unmanaged.passUnretained(self).toOpaque()) else { unavailable(cleaning:true); return }
         message = ""
         remaining = 30
         deadline = Date().addingTimeInterval(30)
         uptimeLimit = ProcessInfo.processInfo.systemUptime + 30
         cleanTap = port
         cleanSource = CFMachPortCreateRunLoopSource(nil,port,0)
-        guard let cleanSource else {endClean();unavailable();return}
+        guard let cleanSource else {endClean();unavailable(cleaning:true);return}
         CFRunLoopAddSource(CFRunLoopGetMain(),cleanSource,.commonModes)
         CGEvent.tapEnable(tap:port,enable:true)
-        guard CGEvent.tapIsEnabled(tap:port) else {endClean();unavailable();return}
+        guard CGEvent.tapIsEnabled(tap:port) else {endClean();unavailable(cleaning:true);return}
         let timer = Timer(timeInterval:0.2,repeats:true) { [weak self] t in
             guard let self else { t.invalidate(); return }
             let n = self.left

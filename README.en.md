@@ -19,6 +19,14 @@ This build is ad hoc signed and has no Apple notarization. If you see a warning,
 3. For **Fan Control**, check [hardware compatibility](docs/Engine.md#fan-control-compatibility) first. Restore automatic control and quit other fan apps. Speed changes require separate approval. Use **Test Fans** first. Manual adjustments end after 30 minutes or on quit.
 4. Select the globe near the bottom of the sidebar to change language. The app initially follows macOS. **About & Contact** includes the English and Chinese guides, update settings and contact details. Closing a window leaves the app running in the menu bar.
 
+## Reverse just the mouse wheel
+
+In **Mouse & Audio**, turn on **Reverse mouse wheel** and leave **Reverse trackpad** off. Version 5.0.1 fixes a bug that left some wheels scrolling in the original direction. Magic Mouse and some smooth wheels may follow the trackpad setting.
+
+If prompted, click **View Permissions**. Under **Privacy & Security**, look for **System & App Protection Override** on macOS 27.3 or later, **Device Control and Data Access** on 27.0–27.2, or **Accessibility** on earlier versions. On 27.3, reversing scrolling across apps requires control of the entire Mac. Read [Apple’s explanation of this access](https://support.apple.com/en-us/149699) before deciding whether to allow it.
+
+If the switch turns off after you grant access, quit Toolbox from the menu bar and reopen it from Applications. If macOS still recognizes the old build after an update, remove its permission entry and add the updated app from Applications.
+
 ## Updates and removal
 
 On first launch and roughly daily thereafter, the app checks GitHub Releases. Signed updates download in the background and install when you quit. You can turn this off or use **Check for Updates** manually. Older builds without an updater need one manual installation.

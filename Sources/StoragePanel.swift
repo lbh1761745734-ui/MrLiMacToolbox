@@ -158,10 +158,10 @@ private struct DriveSearch: View {
             if listing.hits > count { BoxNote("仅列出前 \(count) 个。可输入更完整的文件名缩小范围。") }
             if listing.denied > 0 {
                 HStack {
-                    BoxNote("有 \(listing.denied) 处没有访问权限，已跳过。需要时可允许完全磁盘访问。")
+                    BoxNote(SystemPermissions().skippedLocations(listing.denied))
                     Spacer()
                     BoxButton("查看权限", "lock") {
-                        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
+                        if let url = SystemPermissions().settings(.files) {
                             NSWorkspace.shared.open(url)
                         }
                     }

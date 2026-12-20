@@ -107,8 +107,6 @@ struct Session {
         return authorize(command,prompt:prompt)
     }
     static func authorize(_ command:String,prompt:String) -> String {
-        let prompt = applePrompt(prompt)
-        let escaped = command.replacingOccurrences(of:"\\",with:"\\\\").replacingOccurrences(of:"\"",with:"\\\"")
-        return "do shell script \"\(escaped)\" with prompt \"\(prompt)\" with administrator privileges"
+        SystemPermissions().administratorScript(command, prompt:prompt)
     }
 }
